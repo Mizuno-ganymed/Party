@@ -8,7 +8,7 @@
  *
  * ファイルを追加・削除したら APP_FILES を更新し、VERSION を上げてください。
  */
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE = `party-tools-${VERSION}`;
 
 const APP_FILES = [
@@ -19,6 +19,7 @@ const APP_FILES = [
   'js/vendor/qrcode.js',
   'js/room.js',
   'js/prizes.js',
+  'js/help.js',
   'js/tools/roulette.js',
   'js/tools/teams.js',
   'js/tools/order.js',

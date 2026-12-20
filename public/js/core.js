@@ -645,6 +645,7 @@
 
   // ---------- ルーティング ----------
   let cleanup = null;
+  let lastHash = '#/'; // 使い方を開く前の画面
 
   function renderHome(main, joinCode) {
     const inRoom = window.Party.room?.active;
@@ -702,15 +703,27 @@
     const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
     // 公開していないツールは、URL を直接入力しても開かない（ホームを表示）
     const tool = visibleTools().find((t) => t.id === id);
+    // ツール以外のページ（使い方など）
+    const page = !tool && window.Party.pages?.[id];
     const joinCode = id === 'join' && /^\d{6}$/.test(arg || '') ? arg : undefined;
     const main = document.getElementById('app');
     main.replaceChildren();
 
-    document.querySelector('.back-btn').hidden = !tool;
-    document.querySelector('.app-title a').textContent = tool ? `${tool.icon} ${tool.name}` : '🎉 パーティツール';
-    document.title = `${IS_DEV ? '[開発] ' : ''}${tool ? `${tool.name} | パーティツール` : 'パーティツール'}`;
+    const current = tool || page;
+    const back = document.querySelector('.back-btn');
+    back.hidden = !current;
+    // 使い方から戻るときは、開く前の画面へ
+    back.href = page && lastHash && lastHash !== location.hash ? lastHash : '#/';
+    document.querySelector('.help-btn').hidden = !!page;
+    document.querySelector('.app-title a').textContent = current ? `${current.icon} ${current.name || current.title}` : '🎉 パーティツール';
+    document.title = `${IS_DEV ? '[開発] ' : ''}${current ? `${current.name || current.title} | パーティツール` : 'パーティツール'}`;
+    if (!page) lastHash = location.hash || '#/';
 
-    if (tool) {
+    if (page) {
+      const view = h('section', { class: `tool page-${id}` });
+      main.append(view);
+      cleanup = page.render(view) || null;
+    } else if (tool) {
       const view = h('section', { class: `tool tool-${tool.id}` });
       main.append(view);
       cleanup = tool.render(view) || null;

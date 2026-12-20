@@ -154,6 +154,9 @@
     return { el, ball, update };
   }
 
+  /** 使い方ページへのリンク */
+  const helpLink = () => h('div', { class: 'row center' }, h('a', { class: 'btn small ghost', href: '#/help' }, '📖 使い方'));
+
   /** 1〜75 のうち、まだ出ていない番号 */
   const remainingOf = (drawn) => {
     const set = new Set(drawn);
@@ -435,6 +438,7 @@
         ),
       ),
       h('p', { class: 'muted small center' }, 'ホームで「部屋」を作ると、参加者のスマホにビンゴカードを配れます'),
+      helpLink(),
     );
     render();
 
@@ -556,6 +560,7 @@
       h('div', { class: 'card' }, board.el),
       history.el,
       h('div', { class: 'row between wrap' }, speak.el, h('div', { class: 'row' }, undoBtn, resetBtn)),
+      helpLink(),
     );
     render(room.room);
 
@@ -799,6 +804,7 @@
       standingsEl,
       prizeEl,
       h('div', { class: 'row center' }, speak.el),
+      helpLink(),
     );
     render(room.room);
 
@@ -816,7 +822,7 @@
 
   Party.register({
     id: 'bingo',
-    name: 'ビンゴ',
+    name: 'ぶらん君のビンゴ！！',
     icon: '🅱️',
     desc: '1〜75の抽選マシン（読み上げ対応）',
     room: true,

@@ -358,7 +358,7 @@
 
   /** 表示中の、部屋で共有できるツールの説明（公開していないツールは書かない） */
   function sharedToolsText() {
-    const labels = { bingo: 'ビンゴ', scoreboard: 'スコア', roulette: '抽選結果', teams: '抽選結果', order: '抽選結果', timer: 'タイマー' };
+    const labels = { bingo: 'ぶらん君のビンゴ！！', scoreboard: 'スコア', roulette: '抽選結果', teams: '抽選結果', order: '抽選結果', timer: 'タイマー' };
     const names = [...new Set(Party.visibleTools().filter((t) => t.room).map((t) => labels[t.id] || t.name))];
     return names.join('・') || 'ゲーム';
   }

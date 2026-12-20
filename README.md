@@ -122,6 +122,8 @@ public/                      ブラウザに配信するファイル
   js/core.js                 共通処理（ルーティング、保存、メンバー、UI部品、乱数、サウンド）
   js/room.js                 部屋への接続・ホーム画面の部屋カード
   js/vendor/qrcode.js        QRコード生成（qrcode-generator, MIT License）
+  js/help.js                 使い方ページ（#/help。ヘッダーの「？」ボタンから開く）
+  help/                      使い方ページの図（公開サイトの実際の画面を撮影し、番号つきの赤枠をつけたもの）
   js/tools/*.js              各ツール（1ファイル = 1ツール）
 ```
 
