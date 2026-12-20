@@ -70,7 +70,7 @@ npm run dev
 
 | | 公開用 | 開発用 |
 | --- | --- | --- |
-| URL | https://party-tools.kouitimizuno.workers.dev | https://party-tools-dev.kouitimizuno.workers.dev |
+| URL | **https://party.ganymed.app**（独自ドメイン）<br>https://party-tools.kouitimizuno.workers.dev も可 | https://party-tools-dev.kouitimizuno.workers.dev |
 | ブランチ | `main` | `develop` |
 | Worker | `party-tools` | `party-tools-dev`（`wrangler deploy --env dev`） |
 | 表示するツール | `PUBLIC_TOOLS` に入っているものだけ | すべて（「開発版」「未公開」と表示） |
@@ -79,6 +79,7 @@ npm run dev
 - 公開するツールは `public/js/core.js` の `PUBLIC_TOOLS` で決めます（今はビンゴだけ）。作り込みが済んだら id を追加します。公開用サイトでは、一覧にないツールは URL を直接入力しても開けません。
 - 手元（localhost やファイルを直接開いた場合）は開発用と同じく全ツールを表示します。
 - 流れ: 作業ブランチ → `develop`（開発用サイトで確認）→ `main`（公開）
+- 独自ドメイン `party.ganymed.app` は、Cloudflare の「Workers & Pages」→ party-tools →「設定」→「ドメインとルート」でカスタムドメインとして付けています（`wrangler.jsonc` には書いていません）。
 
 ## デプロイ（Cloudflare Workers）
 
