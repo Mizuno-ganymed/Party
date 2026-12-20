@@ -1,5 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // 公開用サイト: party-tools（main ブランチ）
   "name": "party-tools",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
@@ -11,5 +12,22 @@
     "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+
+  "env": {
+    // 開発用サイト: party-tools-dev（develop ブランチ。`wrangler deploy --env dev`）
+    // 部屋のデータは公開用とは別に保存される
+    "dev": {
+      "name": "party-tools-dev",
+      "workers_dev": true,
+      "assets": {
+        "directory": "./public"
+      },
+      "durable_objects": {
+        "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+      },
+      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+      "observability": { "enabled": true }
+    }
+  }
 }

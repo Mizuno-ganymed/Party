@@ -66,6 +66,20 @@ npm run dev
 
 部屋を使わないツールだけなら、`public/index.html` をブラウザで直接開いても動きます。
 
+## 公開用サイトと開発用サイト
+
+| | 公開用 | 開発用 |
+| --- | --- | --- |
+| URL | https://party-tools.kouitimizuno.workers.dev | https://party-tools-dev.kouitimizuno.workers.dev |
+| ブランチ | `main` | `develop` |
+| Worker | `party-tools` | `party-tools-dev`（`wrangler deploy --env dev`） |
+| 表示するツール | `PUBLIC_TOOLS` に入っているものだけ | すべて（「開発版」「未公開」と表示） |
+| 部屋のデータ | 公開用だけ | 開発用だけ（公開用とは別） |
+
+- 公開するツールは `public/js/core.js` の `PUBLIC_TOOLS` で決めます（今はビンゴだけ）。作り込みが済んだら id を追加します。公開用サイトでは、一覧にないツールは URL を直接入力しても開けません。
+- 手元（localhost やファイルを直接開いた場合）は開発用と同じく全ツールを表示します。
+- 流れ: 作業ブランチ → `develop`（開発用サイトで確認）→ `main`（公開）
+
 ## デプロイ（Cloudflare Workers）
 
 Cloudflare の管理画面で「Workers & Pages」→「作成」→「リポジトリをインポート」からこのリポジトリを選ぶと、`main` へのプッシュごとに `npx wrangler deploy` が実行されます。Worker 名は `party-tools`（`wrangler.jsonc` の `name`）にしてください。

@@ -356,6 +356,13 @@
     );
   }
 
+  /** 表示中の、部屋で共有できるツールの説明（公開していないツールは書かない） */
+  function sharedToolsText() {
+    const labels = { bingo: 'ビンゴ', scoreboard: 'スコア', roulette: '抽選結果', teams: '抽選結果', order: '抽選結果', timer: 'タイマー' };
+    const names = [...new Set(Party.visibleTools().filter((t) => t.room).map((t) => labels[t.id] || t.name))];
+    return names.join('・') || 'ゲーム';
+  }
+
   function lobbyCard(joinCode) {
     const nameInput = h('input', {
       type: 'text',
@@ -422,7 +429,7 @@
       'section',
       { class: 'card room-card' },
       h('strong', null, '🏠 部屋で遊ぶ'),
-      h('p', { class: 'muted small' }, '部屋番号で入室した人どうしで、ビンゴ・スコア・抽選結果・タイマーをそれぞれのスマホで共有できます。'),
+      h('p', { class: 'muted small' }, `部屋番号で入室した人どうしで、${sharedToolsText()}をそれぞれのスマホで共有できます。`),
       current ? h('p', { class: 'warn small' }, `入室すると、今の部屋（${current.code}）から移動します`) : null,
       Party.field('名前', nameInput),
       h('div', { class: 'row' }, codeInput, joinBtn),

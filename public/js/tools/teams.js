@@ -6,6 +6,7 @@ Party.register({
   icon: '🤝',
   desc: 'メンバーをランダムにチーム分け',
   room: true,
+  members: true, // 共有メンバーを使う
   render(root) {
     const { h } = Party;
     const room = Party.room;

@@ -8,7 +8,7 @@
  *
  * ファイルを追加・削除したら APP_FILES を更新し、VERSION を上げてください。
  */
-const VERSION = 'v14';
+const VERSION = 'v15';
 const CACHE = `party-tools-${VERSION}`;
 
 const APP_FILES = [

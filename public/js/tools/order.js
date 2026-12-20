@@ -6,6 +6,7 @@ Party.register({
   icon: '🔢',
   desc: '発表順や席順をランダムに決定',
   room: true,
+  members: true, // 共有メンバーを使う
   render(root) {
     const { h } = Party;
     const room = Party.room;

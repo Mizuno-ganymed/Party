@@ -12,6 +12,7 @@ Party.register({
   icon: '🏆',
   desc: 'ゲームの得点をみんなで記録',
   room: true,
+  members: true, // 共有メンバーを使う
   render(root) {
     const { h } = Party;
     const room = Party.room;

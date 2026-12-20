@@ -1870,3 +1870,19 @@ button.bc-cell.free {
   color: var(--accent);
   font-weight: bold;
 }
+
+/* ---------- 開発用サイトの表示 ---------- */
+.dev-badge {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ff9f1c;
+  color: #222;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+.tool-badge.dev {
+  color: #b86e00;
+  border-color: #ff9f1c;
+}

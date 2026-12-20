@@ -9,6 +9,18 @@
  */
 (function () {
   const tools = [];
+
+  // ---------- 公開するツール ----------
+  /**
+   * 公開用サイトに表示するツール。作り込みが済んだツールの id をここに追加して公開する。
+   * 開発用サイト（ホスト名に「-dev.」を含む）と手元（localhost / ファイル直接）では、すべて表示する。
+   */
+  const PUBLIC_TOOLS = ['bingo'];
+  const IS_DEV =
+    location.protocol === 'file:' ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) ||
+    /-dev\./.test(location.hostname);
+  const visibleTools = () => tools.filter((t) => IS_DEV || PUBLIC_TOOLS.includes(t.id));
   const PREFIX = 'party:';
 
   // ---------- DOM ヘルパー ----------
@@ -636,15 +648,26 @@
 
   function renderHome(main, joinCode) {
     const inRoom = window.Party.room?.active;
+    const shown = visibleTools();
+    // メンバーの登録は、それを使うツールが表示されているときだけ出す
+    const usesMembers = shown.some((t) => t.members);
+    const hidden = tools.length - shown.length;
     append(main, [
       installBanner(),
-      inRoom ? null : h('p', { class: 'lead' }, 'パーティや飲み会で使える便利ツール集。メンバーを一度登録すれば、すべてのツールで使えます。'),
+      inRoom
+        ? null
+        : h(
+            'p',
+            { class: 'lead' },
+            'パーティや飲み会で使える便利ツール集。',
+            usesMembers ? 'メンバーを一度登録すれば、すべてのツールで使えます。' : '部屋番号で集まると、みんなのスマホでいっしょに遊べます。',
+          ),
       window.Party.room?.homeCard({ joinCode }),
-      memberEditor({ open: false }),
+      usesMembers ? memberEditor({ open: false }) : null,
       h(
         'nav',
         { class: 'tool-grid' },
-        tools.map((t) =>
+        shown.map((t) =>
           h(
             'a',
             { class: 'tool-card', href: `#/${t.id}` },
@@ -652,9 +675,11 @@
             h('span', { class: 'tool-name' }, t.name),
             h('span', { class: 'tool-desc' }, t.desc),
             inRoom && t.room ? h('span', { class: 'tool-badge' }, '部屋で共有') : null,
+            IS_DEV && !PUBLIC_TOOLS.includes(t.id) ? h('span', { class: 'tool-badge dev' }, '未公開') : null,
           ),
         ),
       ),
+      !IS_DEV && hidden > 0 ? h('p', { class: 'muted small center' }, 'ほかのツールは準備中です') : null,
       isStandalone()
         ? null
         : h('div', { class: 'row center home-footer' }, h('button', { type: 'button', class: 'btn small ghost', onclick: install }, '📲 ホーム画面に追加する方法')),
@@ -675,14 +700,15 @@
     keepAwake(false);
 
     const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
-    const tool = tools.find((t) => t.id === id);
+    // 公開していないツールは、URL を直接入力しても開かない（ホームを表示）
+    const tool = visibleTools().find((t) => t.id === id);
     const joinCode = id === 'join' && /^\d{6}$/.test(arg || '') ? arg : undefined;
     const main = document.getElementById('app');
     main.replaceChildren();
 
     document.querySelector('.back-btn').hidden = !tool;
     document.querySelector('.app-title a').textContent = tool ? `${tool.icon} ${tool.name}` : '🎉 パーティツール';
-    document.title = tool ? `${tool.name} | パーティツール` : 'パーティツール';
+    document.title = `${IS_DEV ? '[開発] ' : ''}${tool ? `${tool.name} | パーティツール` : 'パーティツール'}`;
 
     if (tool) {
       const view = h('section', { class: `tool tool-${tool.id}` });
@@ -700,11 +726,15 @@
     const room = window.Party.room;
     if (!room?.active || !room.isHost || room.status !== 'open') return;
     const id = location.hash.replace(/^#\/?/, '').split('/')[0];
-    const tool = tools.find((t) => t.id === id);
+    const tool = visibleTools().find((t) => t.id === id);
     if (tool?.room && room.room?.tool !== tool.id) room.send({ t: 'nav', tool: tool.id }, true);
   }
 
   function start() {
+    // 開発用サイトでは、見分けがつくように「開発版」と表示する
+    if (IS_DEV) {
+      document.querySelector('.app-title').after(h('span', { class: 'dev-badge', title: '開発用サイト（全ツールを表示）' }, '開発版'));
+    }
     const soundBtn = document.querySelector('.sound-btn');
     soundBtn.addEventListener('click', () => {
       soundOn = !soundOn;
@@ -725,6 +755,8 @@
     register(tool) {
       tools.push(tool);
     },
+    isDev: IS_DEV,
+    visibleTools: () => visibleTools(),
     h,
     store,
     randInt,

@@ -6,6 +6,7 @@ Party.register({
   icon: '🎯',
   desc: 'メンバーから1人を抽選',
   room: true,
+  members: true, // 共有メンバーを使う
   render(root) {
     const { h } = Party;
     const room = Party.room;
