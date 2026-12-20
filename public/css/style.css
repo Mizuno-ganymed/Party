@@ -201,6 +201,37 @@ p.warn {
   margin-top: 16px;
 }
 
+.tool-cell {
+  position: relative;
+  display: flex;
+}
+
+.tool-cell > .tool-card {
+  flex: 1;
+}
+
+/* ツールのカード右上の「？ 使い方」 */
+.tool-help {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.tool-help:hover,
+.tool-help:focus-visible {
+  background: var(--accent);
+  color: #fff;
+}
+
 .tool-card {
   display: flex;
   flex-direction: column;
@@ -2083,4 +2114,9 @@ button.bc-cell.free {
 
 .help-back {
   margin: 8px 0 16px;
+}
+
+/* ツールが1つだけのときは横いっぱいに */
+.tool-grid.single {
+  grid-template-columns: 1fr;
 }

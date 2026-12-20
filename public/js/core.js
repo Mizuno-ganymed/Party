@@ -667,16 +667,22 @@
       usesMembers ? memberEditor({ open: false }) : null,
       h(
         'nav',
-        { class: 'tool-grid' },
+        { class: `tool-grid${shown.length === 1 ? ' single' : ''}` },
         shown.map((t) =>
           h(
-            'a',
-            { class: 'tool-card', href: `#/${t.id}` },
-            h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, t.icon),
-            h('span', { class: 'tool-name' }, t.name),
-            h('span', { class: 'tool-desc' }, t.desc),
-            inRoom && t.room ? h('span', { class: 'tool-badge' }, '部屋で共有') : null,
-            IS_DEV && !PUBLIC_TOOLS.includes(t.id) ? h('span', { class: 'tool-badge dev' }, '未公開') : null,
+            'div',
+            { class: 'tool-cell' },
+            h(
+              'a',
+              { class: 'tool-card', href: `#/${t.id}` },
+              h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, t.icon),
+              h('span', { class: 'tool-name' }, t.name),
+              h('span', { class: 'tool-desc' }, t.desc),
+              inRoom && t.room ? h('span', { class: 'tool-badge' }, '部屋で共有') : null,
+              IS_DEV && !PUBLIC_TOOLS.includes(t.id) ? h('span', { class: 'tool-badge dev' }, '未公開') : null,
+            ),
+            // 使い方があるツールは、カードの右上に「？ 使い方」
+            t.help ? h('a', { class: 'tool-help', href: t.help, 'aria-label': `${t.name}の使い方` }, '？ 使い方') : null,
           ),
         ),
       ),
@@ -714,7 +720,10 @@
     back.hidden = !current;
     // 使い方から戻るときは、開く前の画面へ
     back.href = page && lastHash && lastHash !== location.hash ? lastHash : '#/';
-    document.querySelector('.help-btn').hidden = !!page;
+    // ヘッダーの「？」は、使い方があるツールを開いているときだけ
+    const helpBtn = document.querySelector('.help-btn');
+    helpBtn.hidden = !tool?.help;
+    if (tool?.help) helpBtn.href = tool.help;
     document.querySelector('.app-title a').textContent = current ? `${current.icon} ${current.name || current.title}` : '🎉 パーティツール';
     document.title = `${IS_DEV ? '[開発] ' : ''}${current ? `${current.name || current.title} | パーティツール` : 'パーティツール'}`;
     if (!page) lastHash = location.hash || '#/';
