@@ -210,12 +210,15 @@ p.warn {
   flex: 1;
 }
 
-/* ツールのカード右上の「？ 使い方」 */
+/* ツールのカード右上の「？ 使い方」（アイコンの行と同じ高さ: カードの余白16px + (40px - 30px) / 2） */
 .tool-help {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  padding: 5px 10px;
+  top: 21px;
+  right: 12px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid var(--accent);
   background: var(--surface);
@@ -233,10 +236,11 @@ p.warn {
 }
 
 .tool-card {
+  container-type: inline-size; /* 名前の大きさをカードの幅に合わせるため */
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 16px;
+  padding: 16px 14px;
   border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -256,10 +260,16 @@ p.warn {
 
 .tool-icon {
   font-size: 2rem;
+  /* 右上の「？ 使い方」と高さをそろえるため、アイコンの行の高さを固定 */
+  height: 40px;
+  line-height: 40px;
 }
 
 .tool-name {
   font-weight: bold;
+  /* 名前は1行。カードの幅が狭いときは、幅に合わせて少し小さくする（9文字ほどが入る大きさ） */
+  font-size: min(16px, 10.4cqi);
+  white-space: nowrap;
 }
 
 .tool-desc {

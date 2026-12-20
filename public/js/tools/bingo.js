@@ -822,7 +822,7 @@
 
   Party.register({
     id: 'bingo',
-    name: 'ぶらん君のビンゴ！！',
+    name: 'ぶらん君のビンゴ！',
     icon: '🅱️',
     desc: '1〜75の抽選マシン（読み上げ対応）',
     room: true,
