@@ -675,7 +675,10 @@
             h(
               'a',
               { class: 'tool-card', href: `#/${t.id}` },
-              h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, t.icon),
+              // badge があるツールは、絵文字ではなく描いたマーク（端末によって位置がずれないため）
+              t.badge
+                ? h('span', { class: 'tool-icon tool-mark', 'aria-hidden': 'true', style: { '--mark': t.badge.color } }, t.badge.text)
+                : h('span', { class: 'tool-icon', 'aria-hidden': 'true' }, t.icon),
               h('span', { class: 'tool-name' }, t.name),
               h('span', { class: 'tool-desc' }, t.desc),
               inRoom && t.room ? h('span', { class: 'tool-badge' }, '部屋で共有') : null,

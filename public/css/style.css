@@ -210,10 +210,10 @@ p.warn {
   flex: 1;
 }
 
-/* ツールのカード右上の「？ 使い方」（アイコンの行と同じ高さ: カードの余白16px + (40px - 30px) / 2） */
+/* ツールのカード右上の「？ 使い方」（アイコンの中央にそろえる: 枠線1px + 余白16px + (40px - 30px) / 2） */
 .tool-help {
   position: absolute;
-  top: 21px;
+  top: 22px;
   right: 12px;
   height: 30px;
   display: inline-flex;
@@ -263,6 +263,19 @@ p.warn {
   /* 右上の「？ 使い方」と高さをそろえるため、アイコンの行の高さを固定 */
   height: 40px;
   line-height: 40px;
+}
+
+/* 描いたマーク（赤い角丸の四角に白い文字）。40×40 で、中央が「？ 使い方」の中央と一致する */
+.tool-mark {
+  align-self: flex-start;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mark) 80%, #fff), var(--mark));
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 1px 2px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font: 900 27px/1 'Arial Black', 'Helvetica Neue', system-ui, sans-serif;
 }
 
 .tool-name {

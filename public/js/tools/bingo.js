@@ -827,6 +827,7 @@
     desc: '1〜75の抽選マシン（読み上げ対応）',
     room: true,
     help: '#/help', // 使い方ページ
+    badge: { text: 'B', color: '#e8273b' }, // ホームのカードのマーク（🅱️ と同じ見た目）
     render(root) {
       if (!Party.room.active) return renderLocal(root);
       return Party.room.isHost ? renderHost(root) : renderGuest(root);
