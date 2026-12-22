@@ -1,7 +1,7 @@
 'use strict';
 
 /**
- * パーティツール共通コア
+ * ぶらん君パーティ！！（パーティツール）共通コア
  * - ツール登録 / ハッシュルーティング
  * - localStorage 保存
  * - 共有メンバーリスト
@@ -9,6 +9,7 @@
  */
 (function () {
   const tools = [];
+  const APP_NAME = 'ぶらん君パーティ！！'; // アプリの名前（左上のタイトル・タブ名）
 
   // ---------- 公開するツール ----------
   /**
@@ -660,8 +661,13 @@
         : h(
             'p',
             { class: 'lead' },
-            'パーティや飲み会で使える便利ツール集。',
-            usesMembers ? 'メンバーを一度登録すれば、すべてのツールで使えます。' : '部屋番号で集まると、みんなのスマホでいっしょに遊べます。',
+            '新年会、忘年会、お誕生日パーティなどで使える、楽しいツール集',
+            // 公開しているのがビンゴだけのときは、そのことを添える
+            shown.length === 1 && shown[0].id === 'bingo'
+              ? '（今はビンゴだけ・・・）'
+              : usesMembers
+                ? '。メンバーを一度登録すれば、すべてのツールで使えます。'
+                : '。',
           ),
       window.Party.room?.homeCard({ joinCode }),
       usesMembers ? memberEditor({ open: false }) : null,
@@ -689,7 +695,8 @@
           ),
         ),
       ),
-      !IS_DEV && hidden > 0 ? h('p', { class: 'muted small center' }, 'ほかのツールは準備中です') : null,
+      // 説明文に「今はビンゴだけ」とあるときは、重ねて書かない
+      !IS_DEV && hidden > 0 && !(shown.length === 1 && shown[0].id === 'bingo') ? h('p', { class: 'muted small center' }, 'ほかのツールは準備中です') : null,
       isStandalone()
         ? null
         : h('div', { class: 'row center home-footer' }, h('button', { type: 'button', class: 'btn small ghost', onclick: install }, '📲 ホーム画面に追加する方法')),
@@ -727,8 +734,8 @@
     const helpBtn = document.querySelector('.help-btn');
     helpBtn.hidden = !tool?.help;
     if (tool?.help) helpBtn.href = tool.help;
-    document.querySelector('.app-title a').textContent = current ? `${current.icon} ${current.name || current.title}` : '🎉 パーティツール';
-    document.title = `${IS_DEV ? '[開発] ' : ''}${current ? `${current.name || current.title} | パーティツール` : 'パーティツール'}`;
+    document.querySelector('.app-title a').textContent = current ? `${current.icon} ${current.name || current.title}` : `🎉 ${APP_NAME}`;
+    document.title = `${IS_DEV ? '[開発] ' : ''}${current ? `${current.name || current.title} | ${APP_NAME}` : APP_NAME}`;
     if (!page) lastHash = location.hash || '#/';
 
     if (page) {
